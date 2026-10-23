@@ -26,8 +26,8 @@ public class Person
 //`public` er et nøgleord: alle må bruge metoden
 public class Dyr
 {    //virtual: er et nøgleord: metoden må overskrives
-    // // void: er et nøgleord og en returtype: metoden giver ingenting tilbage
-    //Lavlyd: er metoden(navnet)
+     // void: er et nøgleord og en returtype: metoden giver ingenting tilbage
+     // LavLyd: er metodens navn
     public virtual void LavLyd()
     {
         Console.WriteLine("Dyret laver en lyd");
@@ -52,9 +52,69 @@ public class Kat : Dyr
 
 
 ```
- 4. **Abstraktion:** Man skjuler detaljer, fx med `abstract` klasser og `interface`.
+ 4. **Abstraktion:**
+```Abstraktion betyder at skjule detaljerne og kun vise det vigtige.
+Det er ligesom en bil: man bruger rattet og speederen uden at vide, hvordan motoren virker.
+
+I C# bruger man `abstract`. En abstrakt klasse er en skabelon, som man ikke kan lave objekter af.
+En abstrakt metode har ingen kode, og klasser der arver, skal selv skrive koden med `override`.
+
+```
+
+**Abstraktion**Man skjuler detaljer, fx med `abstract` klasser og `interface`.
+
 Abstraktion kan laves med både `interface` og `abstract class`.
-Et interface er en ren kontrakt, der kun siger hvad en klasse skal kunne.
-En abstrakt klasse kan både have krav (abstrakte metoder) og færdig kode, som alle barneklasser arver.
+
+**Et interface** er en ren kontrakt, der kun siger hvad en klasse skal kunne.
+
+**En abstrakt klasse** kan både have krav (abstrakte metoder) og færdig kode, som alle barneklasser arver.
+```csharp
+public abstract class Dyr
+{
+    public abstract void LavLyd();
+}
+
+public class Hund : Dyr
+{
+    public override void LavLyd()
+    {
+        Console.WriteLine("Vov vov!");
+    }
+}
+```
+- **Interface = ren kontrakt**
+
+Et interface siger kun hvad en klasse skal kunne, ikke hvordan:
+```csharp
+public interface IKanLaveLyd
+{
+    void LavLyd();   // kun løftet – ingen kode
+}
+
+public class Hund : IKanLaveLyd
+{
+    public void LavLyd()
+    {
+        Console.WriteLine("Vov vov!");
+    }
+}
+```
+- **Abstract class = kontrakt + fælles kode**
+
+En abstrakt klasse kan både have krav (abstrakte metoder) og færdig kode, som alle barneklasser får gratis:
+```csharp
+public abstract class Dyr
+{
+    public string Navn;                 // felt – data
+
+    public void Spis()                  // færdig kode – alle dyr spiser ens
+    {
+        Console.WriteLine(Navn + " spiser");
+    }
+
+    public abstract void LavLyd();      // krav – skal laves i barneklassen
+}
+```
+
 ## Constructor
 Den kørern, når objektet oprettes, og sætter startværdier. 
