@@ -6,7 +6,7 @@
 ## Værdityper og referencetyper:
 værdityper: (int, bool, struct) gemmer selve værdien. Når du kopierer, får du en ny kopi.
 Referencetyper (class, string, arrays) gemmer en adresse til objektet. Når du kopierer, pager begge variabler på det samme objekt. 
-### Eksample
+### Eksempel
 * int a = 5; int b = a; b = 10;        // a er stadig 5.
 * int[] x = {1,2}; int[] y = x; y[0] = 99; // x[0] er nu også 99
 
