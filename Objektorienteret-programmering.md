@@ -26,7 +26,8 @@ public class Person
 //`public` er et nøgleord: alle må bruge metoden
 public class Dyr
 {    //virtual: er et nøgleord: metoden må overskrives
-     // void: er et nøgleord og en returtype: metoden giver ingenting tilbage
+     // void: er et nøgleord og en returtype: metoden giver ingenting tilbage.
+     //Vi bruger void, når metoden skal gøre noget, men ikke give et svar tilbage.
      // LavLyd: er metodens navn
     public virtual void LavLyd()
     {
@@ -117,4 +118,32 @@ public abstract class Dyr
 ```
 
 ## Constructor
-Den kørern, når objektet oprettes, og sætter startværdier. 
+En constructor er en særlig metode, der kører automatisk, når du laver et nyt objekt med new. Den bruges til at give objektet sine startværdier.
+
+```
+### *Eksempel fra hverdagen
+Når du køber en ny telefon, bliver den sat op første gang: du vælger sprog, navn og kode. Det sker kun én gang, lige når telefonen “bliver født”.
+
+Det er det, en constructor gør for et objekt.
+```
+### Eksempel i C#
+```csharp
+public class Hund
+{
+    private string navn;
+    private int alder;
+
+    // Constructor – samme navn som klassen, ingen returtype
+    public Hund(string navn, int alder)
+    {
+       //this.navn er feltet i objektet (det private felt).
+        this.navn = navn;
+        this.alder = alder;
+    }
+
+    public void Præsenter()
+    {
+        Console.WriteLine("Jeg hedder " + navn + " og er " + alder + " år");
+    }
+}
+```
