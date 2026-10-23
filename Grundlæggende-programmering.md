@@ -1,12 +1,14 @@
 # [Grundlæggende programmering]
 ## Variabler og datatyper:
- En variabler er en navgiven "klasse" i hukommelsen. Typen bestemmer, hvad der kan kan ligge i den (int, double, bool, string, char).
+* En variabler er en navgiven "klasse" i hukommelsen.
+* Typen bestemmer, hvad der kan kan ligge i den (int, double, bool, string, char).
 
 ## Værdityper og referencetyper:
 værdityper: (int, bool, struct) gemmer selve værdien. Når du kopierer, får du en ny kopi.
 Referencetyper (class, string, arrays) gemmer en adresse til objektet. Når du kopierer, pager begge variabler på det samme objekt. 
-int a = 5; int b = a; b = 10;           // a er stadig 5
-int[] x = {1,2}; int[] y = x; y[0] = 99; // x[0] er nu også 99
+### Eksample
+* int a = 5; int b = a; b = 10;        // a er stadig 5.
+* int[] x = {1,2}; int[] y = x; y[0] = 99; // x[0] er nu også 99
 
 ## Kontrolsetrukturer: 
 if/else, switch, løkker (for, while, foreach).
