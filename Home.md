@@ -15,5 +15,3 @@ Her har jeg samlet det, jeg har lært i Hovedforløb 1.
 - [[Studieteknik]]
 - [[Refleksion]]
 
-#[Grundlæggende programmering]
-##Variabler og datatyper: En variabler er en navgiven "klasse" i hukommelsen. Typen bestemmer, hvad der kan kan ligge i den (int, double, bool, string, char).
