@@ -4,7 +4,7 @@
 klassen er tegningen, og objektet er det konkrete"hus", der bygges ud fra tegningen(new).
 
 ## De 4 søjler
- 1. **Indkapsling:**
+ 1. **Indkapsling**:
 Data gemmes med Private, og der gives adgang via properties og metoder.
 Indkapsling betyder, at man skjuler data inde i en klasse med `private`,
 og giver adgang til dem gennem `public` properties og metoder.
@@ -17,7 +17,7 @@ public class Person
     private int alder;    // det samme – men tydeligere
 }
 ```
- 2. **Arv:** En klasse arver fra en anden (`class Hund : Dyr`).
+ 2. **Arv**: En klasse arver fra en anden (`class Hund : Dyr`).
  3. **Polymorfi:** Den sammen metode opfører sig forskelligt i forskellige klasser(`virtual / override`).
 ### Eksempel:
 - **virtual** står i forældreklassen. Det betyder: “Denne metode MÅ ændres af klasser, der arver fra mig.”
