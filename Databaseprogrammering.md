@@ -107,3 +107,40 @@ ON Elev (Navn);
 ```
 **Ulempe:** Indexes gør `SELECT` hurtigere, men `INSERT`, `UPDATE` og `DELETE` lidt langsommere, 
 fordi indexet også skal opdateres. Lav derfor kun index på klonner, men ofte søger i.
+# Performance-måling
+For at se om en query er hurtig eller langsom, kan man måle den. Det gør man især på store databaser.
+```sql
+SET STATISTICS TIME ON;   -- viser hvor lang tid det tager
+SET STATISTICS IO ON;     -- viser hvor mange data der bliver læst
+
+SELECT * FROM Elev WHERE Navn = 'Mads';
+```
+I SQL Server Management Studio kan du også trykke Ctrl + M (Include Actual Execution Plan) for at se, hvordan databasen finder dataene.
+
+En god øvelse til Wikien: kør den samme query før og efter du laver et index, og skriv tiderne ned. Så viser du både målpind 15 og 16.
+
+# Normalisering
+Normalisering betyder at dele data op i flere tabeller, så man undgår at gemme det samme flere gange (redundans). Det gør databasen mere konsistent.
+
+Før normalisering (dårligt):
+
+| **ElevId** | **Navn** | **Klasse** | **Lærer** |
+|--|--|--|--|
+1 | Mads | H2A | Jens |
+2 | Sara | H2A | Jens |
+
+Hvis læreren skifter, skal det rettes mange steder.
+
+Efter normalisering (godt):
+
+**Elev**
+| **Id** | **Navn** | **KlasseId** |
+|--|--|--|
+1 | Mads | 1 | 
+2 | Sara | 1 |
+Nu skal læreren kun rettes et sted.
+
+De tre normalformer:
+1. **1NF:** hver celle har jun en værdi, og der  er ingen gentagne kolonner.
+2. **2NF:** Alle kolonner afhænger af hele primary key.
+3. **3NF:** ingen kolonne afhænger af en anden kolonne, der ikke er nøglen.
