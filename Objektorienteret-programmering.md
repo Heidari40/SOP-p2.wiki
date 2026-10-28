@@ -1,4 +1,4 @@
-## [Objektorienteret programmering(OOP)]
+
 
 ## klasse og objekt
 klassen er tegningen, og objektet er det konkrete"hus", der bygges ud fra tegningen(new).
