@@ -138,6 +138,7 @@ Efter normalisering (godt):
 |--|--|--|
 1 | Mads | 1 | 
 2 | Sara | 1 |
+
 Nu skal læreren kun rettes et sted.
 
 De tre normalformer:
