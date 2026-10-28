@@ -94,3 +94,16 @@ SqlCommand cmd = new SqlCommand(sql, conn);
 cmd.Parameters.AddWithValue("@Navn", txtNavn.Text);
 ```
 Med parametre bliver input altid behandlet som tekst, aldrig som SQL-kode. Stored Procedures med parametre beskytter også.
+
+## Indexes
+Et index fungerer ligesom stikordsregistret bag i en bog.  I stedet for at læse hele bogen for at finde et ord, slår du op i registret og går direkte til siden.
+
+uden index skal dataasen lede i alle rækker. Med index finder den data meget hurtigere.
+- **Clustered index:** Bestemmer, hvordan rækkerne er sorteret fysisk. Der kan kun være et per tabel, og primary key bliver det normalt automatisk.
+- **Non-clustered index:** en ekstra "opslagsliste". Der kan være flere.
+```sql
+CREATE NONCLUSTERED INDEX IX_Elev_Navn
+ON Elev (Navn);
+```
+**Ulempe:** Indexes gør `SELECT` hurtigere, men `INSERT`, `UPDATE` og `DELETE` lidt langsommere, 
+fordi indexet også skal opdateres. Lav derfor kun index på klonner, men ofte søger i.
