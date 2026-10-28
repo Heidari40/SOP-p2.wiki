@@ -3,6 +3,9 @@
 ## klasse og objekt
 klassen er tegningen, og objektet er det konkrete"hus", der bygges ud fra tegningen(new).
 
+##Mine Projkter
+- https://github.com/Heidari40/OOP-P2
+
 ## De 4 søjler
  ### 1. **Indkapsling**:
 Data gemmes med Private, og der gives adgang via properties og metoder.
